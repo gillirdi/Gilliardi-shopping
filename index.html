@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gilliardi Shop | Digital Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gelap dark:to-slate-900 text-slate-800 dark:text-slate-200 max-w-md mx-auto min-h-screen relative font-inter">
+
+    <div id="sidebar" class="sidebar fixed top-0 left-0 h-full w-80 z-50 transform -translate-x-full shadow-2xl">
+        <div class="p-6 h-full flex flex-col relative z-10">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl floating-logo">
+                    <img src="https://files.catbox.moe/f869cj.jpg" alt="Logo Store" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <p class="font-black text-xl logo-text">Gilliardi Market</p>
+                    <p class="text-[11px] text-utama font-bold uppercase tracking-widest italic">programação é arte!</p>
+                    <div class="flex items-center gap-1 mt-1">
+                        <div class="w-1 h-1 rounded-full bg-utama animate-pulse"></div>
+                        <div class="w-1 h-1 rounded-full bg-sekunder animate-pulse delay-100"></div>
+                        <div class="w-1 h-1 rounded-full bg-hijau animate-pulse delay-200"></div>
+                        <p class="text-[9px] text-slate-400 ml-2">Html • Javascript • css</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-3 mb-8">
+                <div class="stats-card p-3 rounded-xl text-center">
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Bots </p>
+                    <p class="font-black text-lg text-utama">8+</p>
+                </div>
+                <div class="stats-card p-3 rounded-xl text-center">
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Sites</p>
+                    <p class="font-black text-lg text-sekunder">5+</p>
+                </div>
+                <div class="stats-card p-3 rounded-xl text-center">
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Aplicativos</p>
+                    <p class="font-black text-lg text-hijau">12+</p>
+                </div>
+            </div>
+            
+            <div id="sidebar-menu" class="space-y-2 flex-1"></div>
+            
+            <div class="mt-4 pt-6 border-t border-slate-100 dark:border-slate-800 flex-1">
+                <div onclick="bukaModal('admin')" class="flex items-center gap-3 mb-4 cursor-pointer group">
+                    <div class="relative">
+                        <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-utama/20 shadow-lg group-hover:scale-105 transition-transform">
+                            <img src="https://files.catbox.moe/f869cj.jpg" alt="Gilliardi" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-utama rounded-lg flex items-center justify-center text-white text-[8px] shadow-lg animate-pulse">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm gilliardi-glow">Gilliardi Lopes</p>
+                        <p class="text-[10px] text-slate-500">Administração ⚙️</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto pb-6">
+                <button onclick="toggleMenu()" class="w-full flex items-center justify-center gap-3 p-3 rounded-xl bg-gradient-to-r from-utama to-utama/80 text-white font-bold hover:shadow-lg hover:shadow-utama/30 transition-all active:scale-95">
+                    <i class="fas fa-times w-5"></i> fechar tela
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden" onclick="toggleMenu()"></div>
+
+    <div id="particles-container" class="particles-container"></div>
+    <nav class="flex justify-between items-center p-5 sticky top-0 glass-card z-30">
+        <div class="flex items-center gap-3">
+            <button onclick="toggleMenu()" class="w-12 h-12 flex items-center justify-center rounded-xl bg-white/80 dark:bg-kartuGelap/80 shadow-lg hover:shadow-xl transition-all hover:scale-105 active:scale-95 group">
+                <i class="fas fa-bars text-slate-600 dark:text-slate-300 group-hover:text-utama transition-colors"></i>
+            </button>
+            <div class="flex items-center gap-3 ml-2">
+                <div class="w-10 h-10 rounded-xl overflow-hidden border-2 border-utama/30 shadow-lg">
+                    <img src="https://files.catbox.moe/f869cj.jpg" alt="Logo" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <p class="font-black text-sm logo-text leading-tight">Gilliardi</p>
+                    <div class="flex items-center gap-1">
+                        <div class="w-1 h-1 rounded-full bg-utama"></div>
+                        <p class="text-[8px] text-slate-400 uppercase tracking-wider">Digital Market</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleCart()" class="w-12 h-12 flex items-center justify-center rounded-xl bg-white/80 dark:bg-kartuGelap/80 text-utama shadow-lg relative hover:shadow-xl hover:scale-105 transition-all active:scale-95 group">
+                <i class="fas fa-shopping-cart group-hover:animate-bounce-slow"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-utama to-utama/80 text-white text-[10px] rounded-full flex items-center justify-center font-black">0</span>
+            </button>
+            <button onclick="changeTheme()" class="w-12 h-12 flex items-center justify-center rounded-xl bg-white/80 dark:bg-kartuGelap/80 text-yellow-500 shadow-lg hover:shadow-xl hover:rotate-180 transition-all active:scale-95">
+                <i id="theme-icon" class="fas fa-sun"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="px-5 mt-5 mb-6">
+        <div class="carousel-container w-full h-48 rounded-3xl overflow-hidden shadow-2xl relative">
+<div class="carousel-slide active">
+    <div class="relative w-full h-full bg-gradient-to-br from-utama/30 via-utama/10 to-sekunder/20">
+        <img src="https://files.catbox.moe/o18qu0.jpg" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+    </div>
+</div>  
+          
+<div class="carousel-slide">
+    <div class="relative w-full h-full bg-gradient-to-br from-sekunder/30 via-hijau/10 to-utama/20">
+        <img src="https://files.catbox.moe/89j29p.jpg" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+    </div>
+</div>
+            
+            <div class="carousel-slide">
+                <div class="relative w-full h-full bg-gradient-to-br from-hijau/30 via-sekunder/10 to-utama/20">
+                
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center p-6">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-r from-utama/20 to-sekunder/20 flex items-center justify-center mx-auto mb-4 border-4 border-utama/30 shadow-2xl">
+                                <i class="fas fa-headset text-utama text-3xl"></i>
+                            </div>
+                            <p class="font-black text-white text-lg mb-2">Compra 100% segura</p>
+                            <p class="text-white/90 text-xs font-medium mb-3">Atendimento rápido  • profissionalismo sempre </p>
+                            <div class="progress-bar w-48 mx-auto">
+                                <div class="progress-fill w-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                </div>
+            </div>
+            
+            <div class="carousel-prev carousel-nav" onclick="prevSlide()">
+                <i class="fas fa-chevron-left text-sm"></i>
+            </div>
+            <div class="carousel-next carousel-nav" onclick="nextSlide()">
+                <i class="fas fa-chevron-right text-sm"></i>
+            </div>
+            
+            <div class="carousel-dots">
+                <span class="carousel-dot active" onclick="goToSlide(0)"></span>
+                <span class="carousel-dot" onclick="goToSlide(1)"></span>
+                <span class="carousel-dot" onclick="goToSlide(2)"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-5 mb-5">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="font-black text-sm uppercase tracking-[0.2em] text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                <i class="fas fa-layer-group text-utama"></i>
+                Categorias 
+            </h2>
+            <span class="text-[10px] text-slate-500 font-bold bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-full">Serviços</span>
+        </div>
+        <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2" id="category-list">
+            </div>
+    </div>
+
+    <div class="px-5 mb-6 grid grid-cols-2 gap-3">
+        <button onclick="bukaModal('benefit')" class="glass-card p-4 rounded-2xl flex items-center justify-between shadow-lg hover:shadow-xl active:scale-95 transition-all group">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-utama/20 to-sekunder/20 flex items-center justify-center text-utama shadow-inner group-hover:scale-110 transition-transform">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-black uppercase tracking-wider block">About</span>
+                    <span class="text-[10px] text-slate-500">detalhes</span>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right text-xs text-slate-400 group-hover:text-utama group-hover:translate-x-1 transition-all"></i>
+        </button>
+        
+        <button onclick="bukaModal('donation')" class="glass-card p-4 rounded-2xl flex items-center justify-between shadow-lg hover:shadow-xl active:scale-95 transition-all group">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-hijau/20 to-cyan/20 flex items-center justify-center text-hijau shadow-inner group-hover:scale-110 transition-transform">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-black uppercase tracking-wider block">Doação</span>
+                    <span class="text-[10px] text-slate-500">Ajude!</span>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right text-xs text-slate-400 group-hover:text-hijau group-hover:translate-x-1 transition-all"></i>
+        </button>
+    </div>
+
+    <div class="px-5 mb-10">
+        <div class="glass-card p-6 rounded-3xl shadow-2xl">
+            <div id="dynamic-inputs" class="mb-6 space-y-4"></div>
+            
+            <div class="flex justify-between items-center mb-5">
+                <div>
+                    <h3 class="font-black text-base flex items-center gap-2 mb-1">
+                        <i class="fas fa-shopping-bag text-utama"></i> 
+                        <span id="judul-produk">Seleção de produtos</span>
+                    </h3>
+                    <p class="text-[10px] text-slate-500">Selecione um produto da loja!</p>
+                </div>
+                <div class="text-right">
+                    <span id="selected-count" class="text-xs font-black text-utama block">0 produtos</span>
+                    <span class="text-[10px] text-slate-500">Total de items</span>
+                </div>
+            </div>
+            
+            <div id="grid-produk" class="space-y-3 max-h-[400px] overflow-y-auto pr-2"></div>
+            
+            <div class="flex gap-3 mt-8">
+                <button onclick="openCheckoutModal()" class="flex-1 py-4 rounded-2xl btn-gradient text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-utama/20 active:scale-95 transition-all">
+                    Verificar carrinho 🛒 
+                </button>
+                <button onclick="resetSelection()" class="w-12 glass-card text-slate-500 py-4 rounded-2xl font-black text-xs uppercase tracking-wider active:scale-95 transition-all hover:text-utama">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção do Criador & Portfólio -->
+    <div class="px-5 mb-10">
+        <div class="glass-card p-6 rounded-3xl shadow-2xl space-y-8">
+            <!-- Perfil do Criador -->
+            <div class="flex flex-col items-center text-center space-y-4">
+                <div class="relative">
+                    <div class="w-24 h-24 rounded-3xl overflow-hidden border-4 border-utama/20 shadow-2xl floating-logo">
+                        <img src="https://files.catbox.moe/f869cj.jpg" alt="Criador" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-utama rounded-xl flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-check text-xs"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-black text-xl logo-text">Gilliardi Lopes</h3>
+                    <p class="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Full Stack Developer</p>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Apaixonado por transformar café em código e ideias em realidade digital. Especialista em soluções front-end e automação.
+                </p>
+            </div>
+
+            <!-- Estatísticas de Tecnologias -->
+            <div class="space-y-4">
+                <h4 class="font-black text-xs uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                    <i class="fas fa-chart-pie text-utama"></i> Tech Stack
+                </h4>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <i class="fab fa-html5 text-orange-500 text-xl"></i>
+                            <span class="text-[10px] font-black text-slate-400">95%</span>
+                        </div>
+                        <p class="text-xs font-black">HTML5</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <i class="fab fa-css3-alt text-blue-500 text-xl"></i>
+                            <span class="text-[10px] font-black text-slate-400">89%</span>
+                        </div>
+                        <p class="text-xs font-black">CSS3</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <i class="fab fa-js text-yellow-500 text-xl"></i>
+                            <span class="text-[10px] font-black text-slate-400">80%</span>
+                        </div>
+                        <p class="text-xs font-black">JavaScript</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <i class="fas fa-code text-utama text-xl"></i>
+                            <span class="text-[10px] font-black text-slate-400">92%</span>
+                        </div>
+                        <p class="text-xs font-black">Front-end</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Music Player Widget -->
+            <div class="p-5 rounded-3xl bg-gradient-to-br from-utama/10 to-sekunder/10 border border-utama/20 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div id="music-disk" class="w-12 h-12 rounded-full bg-utama flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-black">Coding Vibes</p>
+                        <p class="text-[10px] text-slate-500">Lo-fi Beats</p>
+                    </div>
+                </div>
+                <button id="play-music-btn" onclick="toggleMusic()" class="w-12 h-12 rounded-2xl bg-white dark:bg-kartuGelap shadow-xl flex items-center justify-center text-utama hover:scale-110 active:scale-95 transition-all">
+                    <i id="music-icon" class="fas fa-play"></i>
+                </button>
+                <audio id="bg-music" loop>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <!-- Portfolio Highlights -->
+            <div class="space-y-4">
+                <h4 class="font-black text-xs uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                    <i class="fas fa-briefcase text-utama"></i> Portfólio
+                </h4>
+                <div class="space-y-3">
+                    <div class="group p-4 rounded-2xl bg-white dark:bg-kartuGelap shadow-md hover:shadow-xl transition-all border border-transparent hover:border-utama/20">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-black group-hover:text-utama transition-colors">E-commerce Dashboard</p>
+                                <p class="text-[10px] text-slate-500 mt-1">React + Tailwind CSS</p>
+                            </div>
+                            <i class="fas fa-external-link-alt text-[10px] text-slate-300 group-hover:text-utama"></i>
+                        </div>
+                    </div>
+                    <div class="group p-4 rounded-2xl bg-white dark:bg-kartuGelap shadow-md hover:shadow-xl transition-all border border-transparent hover:border-utama/20">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-black group-hover:text-utama transition-colors">WhatsApp Bot API</p>
+                                <p class="text-[10px] text-slate-500 mt-1">Node.js + Baileys</p>
+                            </div>
+                            <i class="fas fa-external-link-alt text-[10px] text-slate-300 group-hover:text-utama"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-benefit" class="modal fixed inset-0 z-[60] flex items-center justify-center px-5 opacity-0 pointer-events-none">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="tutupModal('benefit')"></div>
+        <div id="modal-benefit-content" class="relative glass-card w-full max-h-[80vh] rounded-3xl p-8 shadow-2xl transform scale-90 opacity-0 transition-all duration-300 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 id="modal-benefit-title" class="font-black text-xl uppercase tracking-tighter text-utama">Detail Benefit</h3>
+                    <p id="modal-benefit-subtitle" class="text-[10px] text-slate-500 mt-1">All benefits for selected service</p>
+                </div>
+                <button onclick="tutupModal('benefit')" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-gelap text-slate-400 hover:text-utama hover:rotate-90 transition-all"><i class="fas fa-times text-sm"></i></button>
+            </div>
+            <div id="isi-keuntungan" class="text-sm leading-relaxed font-medium text-slate-700 dark:text-slate-300 space-y-3"></div>
+            <button onclick="tutupModal('benefit')" class="w-full mt-8 py-4 rounded-2xl btn-gradient text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-utama/20 active:scale-95 transition-all">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Modal de Doação -->
+    <div id="modal-donation" class="modal fixed inset-0 z-[60] flex items-center justify-center px-5 opacity-0 pointer-events-none">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="tutupModal('donation')"></div>
+        <div id="modal-donation-content" class="relative glass-card w-full max-h-[80vh] rounded-3xl p-8 shadow-2xl transform scale-90 opacity-0 transition-all duration-300 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 class="font-black text-xl uppercase tracking-tighter text-utama">Apoie o Projeto</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Sua ajuda é fundamental!</p>
+                </div>
+                <button onclick="tutupModal('donation')" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-gelap text-slate-400 hover:text-utama hover:rotate-90 transition-all"><i class="fas fa-times text-sm"></i></button>
+            </div>
+            
+            <div class="flex flex-col items-center text-center space-y-6">
+                <div class="w-20 h-20 rounded-2xl overflow-hidden border-4 border-utama/20 shadow-xl">
+                    <img src="https://files.catbox.moe/f869cj.jpg" alt="Logo" class="w-full h-full object-cover">
+                </div>
+                
+                <div class="w-full space-y-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800 text-left">
+                        <p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Informações Bancárias</p>
+                        <p class="text-sm font-black">Banco: Nubank</p>
+                        <p class="text-sm font-black">Nome: Gilliardi Lopes</p>
+                    </div>
+                    
+                    <div class="p-4 rounded-2xl bg-utama/5 border border-utama/20 text-left relative group">
+                        <p class="text-[10px] text-utama uppercase font-bold mb-1">Chave PIX</p>
+                        <p id="pix-key" class="text-sm font-black break-all">seu-email-ou-chave-pix@aqui.com</p>
+                        <button onclick="copyPix()" class="absolute top-4 right-4 text-utama hover:scale-110 transition-transform">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <p class="text-xs text-slate-500 italic">"Qualquer valor ajuda a manter o servidor e as atualizações do projeto."</p>
+            </div>
+            
+            <button onclick="tutupModal('donation')" class="w-full mt-8 py-4 rounded-2xl btn-gradient text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-utama/20 active:scale-95 transition-all">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-checkout" class="modal fixed inset-0 z-[60] flex items-center justify-center px-5 opacity-0 pointer-events-none">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="tutupModal('checkout')"></div>
+        <div id="modal-checkout-content" class="relative glass-card w-full rounded-3xl p-8 shadow-2xl transform scale-90 opacity-0 transition-all duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 class="font-black text-xl uppercase tracking-tighter text-utama">PAGAMENTO</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Pagamento de produtos</p>
+                </div>
+                <button onclick="tutupModal('checkout')" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-gelap text-slate-400 hover:text-utama hover:rotate-90 transition-all"><i class="fas fa-times text-sm"></i></button>
+            </div>
+            <div id="checkout-details" class="mb-6 p-5 bg-slate-50 dark:bg-gelap rounded-2xl text-sm space-y-3"></div>
+            <div class="space-y-3">
+                <button onclick="checkoutWA()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-green-500 to-green-600 text-white font-black text-xs uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-95 group">
+                    <i class="fab fa-whatsapp mr-2 group-hover:scale-110 transition-transform"></i> WhatsApp (6285764735713)
+                </button>
+                <button onclick="checkoutTelegram()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 text-white font-black text-xs uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-95 group">
+                    <i class="fab fa-telegram mr-2 group-hover:scale-110 transition-transform"></i> Telegram (@rahmad_tenpoles)
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Modal de Administração -->
+    <div id="modal-admin" class="modal fixed inset-0 z-[70] flex items-center justify-center px-5 opacity-0 pointer-events-none">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="tutupModal('admin')"></div>
+        <div id="modal-admin-content" class="relative glass-card w-full max-h-[90vh] rounded-3xl p-8 shadow-2xl transform scale-90 opacity-0 transition-all duration-300 overflow-y-auto">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h3 class="font-black text-xl uppercase tracking-tighter text-utama">Painel ADM</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Gerenciamento de Produtos</p>
+                </div>
+                <button onclick="tutupModal('admin')" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-gelap text-slate-400 hover:text-utama hover:rotate-90 transition-all"><i class="fas fa-times text-sm"></i></button>
+            </div>
+            
+            <form id="admin-form" onsubmit="addProduct(event)" class="space-y-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-slate-400 ml-2 mb-1 block">Categoria</label>
+                        <select id="admin-category" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800 text-sm font-bold outline-none focus:border-utama transition-all">
+                            <!-- Categorias serão inseridas via JS -->
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-slate-400 ml-2 mb-1 block">Nome do Produto</label>
+                        <input type="text" id="admin-name" required placeholder="Ex: LORRANY-BOT" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800 text-sm font-bold outline-none focus:border-utama transition-all">
+                    </div>
+                    
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-slate-400 ml-2 mb-1 block">Preço (Apenas números)</label>
+                        <input type="number" id="admin-price" required placeholder="Ex: 80000" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800 text-sm font-bold outline-none focus:border-utama transition-all">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[10px] font-black uppercase text-slate-400 ml-2 mb-1 block">Selo (Opcional)</label>
+                            <select id="admin-badge" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800 text-sm font-bold outline-none focus:border-utama transition-all">
+                                <option value="">Nenhum</option>
+                                <option value="popular">Popular</option>
+                                <option value="best">Melhor</option>
+                                <option value="recommend">Recomendado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-black uppercase text-slate-400 ml-2 mb-1 block">Ícone (FontAwesome)</label>
+                            <input type="text" id="admin-icon" placeholder="Ex: fa-robot" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800 text-sm font-bold outline-none focus:border-utama transition-all">
+                        </div>
+                    </div>
+
+                    <div id="admin-specs" class="space-y-3">
+                        <label class="text-[10px] font-black uppercase text-slate-400 ml-2 mb-1 block">Especificações (Mínimo 1)</label>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Ex: Versão 5.6.0" class="spec-input flex-1 p-4 rounded-2xl bg-slate-50 dark:bg-gelap/50 border border-slate-100 dark:border-slate-800 text-sm font-bold outline-none focus:border-utama transition-all">
+                            <button type="button" onclick="addSpecInput()" class="w-12 h-12 rounded-2xl bg-utama/10 text-utama flex items-center justify-center hover:bg-utama hover:text-white transition-all"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full py-4 rounded-2xl btn-gradient text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-utama/20 active:scale-95 transition-all">Adicionar Produto</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-cart" class="modal fixed inset-0 z-[60] flex items-center justify-center px-5 opacity-0 pointer-events-none">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="tutupModal('cart')"></div>
+        <div id="modal-cart-content" class="relative glass-card w-full h-[80vh] rounded-3xl p-8 shadow-2xl transform scale-90 opacity-0 transition-all duration-300 flex flex-col">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 class="font-black text-xl uppercase tracking-tighter text-utama">Carrinho De Compras</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Selecione seu items</p>
+                </div>
+                <button onclick="tutupModal('cart')" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-gelap text-slate-400 hover:text-utama hover:rotate-90 transition-all"><i class="fas fa-times text-sm"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto space-y-3 pr-2 mb-4"></div>
+            <div id="cart-total" class="text-center font-black text-xl text-utama mb-4"></div>
+            <button onclick="openCheckoutModal()" class="w-full py-4 rounded-2xl btn-gradient text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-utama/20 active:scale-95 transition-all">Confirmar e Pagar</button>
+        </div>
+    </div>
+
+    <footer class="p-10 text-center glass-card border-t border-slate-100 dark:border-slate-800/50">
+        <div class="w-20 h-20 rounded-2xl overflow-hidden border-4 border-white dark:border-slate-800 mx-auto mb-4 shadow-xl">
+            <img src="https://files.catbox.moe/f869cj.jpg" alt="Logo" class="w-full h-full object-cover">
+        </div>
+        <p class="text-utama font-black text-xl mb-2 tracking-tighter logo-text">Gilliardi Lopes ❤️‍🔥</p>
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-3">DEV OFICIAL DO PROJETO</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 max-w-xs mx-auto">Desenvolver meus projetos sem desvalorizar os dos outros. Elevo meu projeto. Nunca abaixo o do próximo.</p>
+        
+        <div class="flex justify-center gap-4 mb-6">
+            <a href="https://wa.me/6285764735713" class="w-12 h-12 rounded-xl bg-gradient-to-r from-green-500 to-green-600 flex items-center justify-center text-white hover:shadow-lg hover:shadow-green-500/30 transition-all">
+                <i class="fab fa-whatsapp text-lg"></i>
+            </a>
+            <a href="https://t.me/rahmad_tenpoles" class="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center text-white hover:shadow-lg hover:shadow-blue-500/30 transition-all">
+                <i class="fab fa-telegram text-lg"></i>
+            </a>
+            <a href="https://instagram.com/rahmad_tenpoles" class="w-12 h-12 rounded-xl bg-gradient-to-r from-utama to-utama/80 flex items-center justify-center text-white hover:shadow-lg hover:shadow-utama/30 transition-all">
+                <i class="fab fa-instagram text-lg"></i>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-4 text-center mb-6">
+            <div>
+                <p class="text-xs font-black text-slate-700 dark:text-slate-300">HTML</p>
+                <p class="text-[10px] text-slate-500">95%</p>
+            </div>
+            <div>
+                <p class="text-xs font-black text-slate-700 dark:text-slate-300">Javascript</p>
+                <p class="text-[10px] text-slate-500">80%</p>
+            </div>
+            <div>
+                <p class="text-xs font-black text-slate-700 dark:text-slate-300">CSS</p>
+                <p class="text-[10px] text-slate-500">89%</p>
+            </div>
+        </div>
+        
+        <p class="text-[10px] text-slate-500">© 2026 Gilliardi Market. Todos os direitos reservados.</p>
+    </footer>
+
+    
+<script src="script.js"></script>
+</body>
+</html>
